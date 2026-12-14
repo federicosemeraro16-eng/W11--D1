@@ -25,16 +25,16 @@ const MainSearch = () => {
 
   return (
     <Container as="main">
-      <h1>Cerca un lavoro da remoto</h1>
+      <h1 className="mt-4">Cerca un lavoro da remoto</h1>
 
-      <Form onSubmit={submitWork}>
+      <Form onSubmit={submitWork} className="mb-3">
         <Form.Control type="text" onChange={(e) => setInput(e.target.value)} value={input}></Form.Control>
       </Form>
 
       {workSearch.map((work) =>(
-        <Row key={work._id}>
-          <Col>{work.company_name}</Col>
-          <Col>{work.title}</Col>
+        <Row key={work._id} className="border rounded p-3 mb-2 align-items-center mx-0">
+          <Col xs={4}>{work.company_name}</Col>
+          <Col xs={8}>{work.title}</Col>
         </Row>
         
       ))}
