@@ -1,6 +1,7 @@
 import { Container, Form, Row, Col, Spinner, Alert } from "react-bootstrap"
 import { useState } from "react"
 import { baseUrl } from "../config/config"
+import Annuncio from "./Annuncio.jsx"
 
 
 const MainSearch = () => {
@@ -50,10 +51,12 @@ const MainSearch = () => {
       </Form>
 
       {workSearch.map((work) => (
-        <Row key={work._id} className="border rounded p-3 mb-2 align-items-center mx-0">
-          <Col xs={4}>{work.company_name}</Col>
-          <Col xs={8}>{work.title}</Col>
-        </Row>
+      
+          
+            <Annuncio company={work.company_name} job={work.title} key={work._id}
+            />
+          
+        
 
       ))}
     </Container>
