@@ -1,0 +1,1 @@
+export const baseUrl = "https://strive-benchmark.herokuapp.com/api/jobs?search=" 
