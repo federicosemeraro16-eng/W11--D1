@@ -9,6 +9,7 @@ const MainSearch = () => {
   const [workSearch, setWorkSearch] = useState([])
   const [isLoading, setLoading] = useState(false)
   const [error, setError] = useState(null)
+  const [preferred, setPreferred] = useState([])
 
   const submitWork = async (e) => {
     e.preventDefault()
@@ -30,8 +31,10 @@ const MainSearch = () => {
     } finally {
       setLoading(false)
     }
+  }
 
-
+  const addPreferred = (annuncio) => {
+    setPreferred([...preferred, annuncio])
   }
 
   return (
@@ -45,18 +48,18 @@ const MainSearch = () => {
       {error && <Alert variant="danger">
         {error}
       </Alert>}
-
+      <p>Preferiti:{preferred.length}</p>
       <Form onSubmit={submitWork} className="mb-3">
         <Form.Control type="text" onChange={(e) => setInput(e.target.value)} value={input}></Form.Control>
       </Form>
 
       {workSearch.map((work) => (
-      
-          
-            <Annuncio company={work.company_name} job={work.title} key={work._id}
-            />
-          
-        
+
+
+        <Annuncio annuncio={work} key={work._id} addPreferred={addPreferred} preferred={preferred}
+        />
+
+
 
       ))}
     </Container>
