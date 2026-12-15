@@ -2,6 +2,8 @@ import { Container, Form, Row, Col, Spinner, Alert } from "react-bootstrap"
 import { useState } from "react"
 import { baseUrl } from "../config/config"
 import Annuncio from "./Annuncio.jsx"
+import { useSelector } from 'react-redux'
+
 
 
 const MainSearch = () => {
@@ -9,7 +11,7 @@ const MainSearch = () => {
   const [workSearch, setWorkSearch] = useState([])
   const [isLoading, setLoading] = useState(false)
   const [error, setError] = useState(null)
-  const [preferred, setPreferred] = useState([])
+  // const [preferred, setPreferred] = useState([])
 
   const submitWork = async (e) => {
     e.preventDefault()
@@ -33,9 +35,12 @@ const MainSearch = () => {
     }
   }
 
-  const addPreferred = (annuncio) => {
-    setPreferred([...preferred, annuncio])
-  }
+  // const addPreferred = (annuncio) => {
+  //   setPreferred([...preferred, annuncio])
+  // }
+
+  const preferiti = useSelector((state) => state.preferred.preferred)
+   
 
   return (
     <Container as="main">
@@ -48,7 +53,7 @@ const MainSearch = () => {
       {error && <Alert variant="danger">
         {error}
       </Alert>}
-      <p>Preferiti:{preferred.length}</p>
+      <p>Preferiti:{preferiti.length}</p>
       <Form onSubmit={submitWork} className="mb-3">
         <Form.Control type="text" onChange={(e) => setInput(e.target.value)} value={input}></Form.Control>
       </Form>
@@ -56,7 +61,7 @@ const MainSearch = () => {
       {workSearch.map((work) => (
 
 
-        <Annuncio annuncio={work} key={work._id} addPreferred={addPreferred} preferred={preferred}
+        <Annuncio annuncio={work} key={work._id} 
         />
 
 
