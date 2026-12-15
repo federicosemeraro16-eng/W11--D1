@@ -1,4 +1,4 @@
-import { Container, Form, Row, Col, Spinner, Alert } from "react-bootstrap"
+import { Container, Form,Spinner, Alert } from "react-bootstrap"
 import { useState } from "react"
 import { baseUrl } from "../config/config"
 import Annuncio from "./Annuncio.jsx"
@@ -11,7 +11,7 @@ const MainSearch = () => {
   const [workSearch, setWorkSearch] = useState([])
   const [isLoading, setLoading] = useState(false)
   const [error, setError] = useState(null)
-  // const [preferred, setPreferred] = useState([])
+ 
 
   const submitWork = async (e) => {
     e.preventDefault()
@@ -35,9 +35,6 @@ const MainSearch = () => {
     }
   }
 
-  // const addPreferred = (annuncio) => {
-  //   setPreferred([...preferred, annuncio])
-  // }
 
   const preferiti = useSelector((state) => state.preferred.preferred)
    

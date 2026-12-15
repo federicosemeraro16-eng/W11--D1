@@ -8,10 +8,10 @@ const preferredSlice = createSlice({
     initialState : { preferred : []},
     reducers: {
         addPreferred: ( state, action) => {
-            state.preferred.push(action.payload)
+            state.preferred.push(action.payload) 
         },
         removePreferred: ( state, action) => {
-            state.preferred = state.preferred.filter((item) => item._id !== action.payload
+            state.preferred = state.preferred.filter((item) => item !== action.payload
         )
     },
     },
