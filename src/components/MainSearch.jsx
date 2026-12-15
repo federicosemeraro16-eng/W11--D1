@@ -1,43 +1,31 @@
-import { Container, Form,Spinner, Alert } from "react-bootstrap"
-import { useState } from "react"
-import { baseUrl } from "../config/config"
+import { Container, Form, Spinner, Alert } from "react-bootstrap"
 import Annuncio from "./Annuncio.jsx"
-import { useSelector } from 'react-redux'
-
+import { useDispatch, useSelector } from 'react-redux'
+import { fetchJobs } from "../redux/jobsSlice.js"
+import { useState } from "react"
 
 
 const MainSearch = () => {
   const [input, setInput] = useState("")
-  const [workSearch, setWorkSearch] = useState([])
-  const [isLoading, setLoading] = useState(false)
-  const [error, setError] = useState(null)
- 
 
-  const submitWork = async (e) => {
+
+  const dispatch = useDispatch()
+  const { items, isLoading, error } = useSelector((state) => state.jobs)
+
+
+  const submitWork = (e) => {
     e.preventDefault()
     if (input.trim() === "") {
       return
     }
-    setLoading(true)
-    setError(null)
-    try {
-      const response = await fetch(`${baseUrl}${input}&limit=20`)
-      if (!response.ok) {
-        throw new Error('Errore nel caricamento dei dati...')
-      }
-      const data = await response.json();
-      setWorkSearch(data.data)
-    } catch (error) {
-      console.error(`errore: ${error.message}`)
-      setError(`${error.message}`)
-    } finally {
-      setLoading(false)
-    }
+
+      dispatch(fetchJobs(input))
+   
   }
 
 
   const preferiti = useSelector((state) => state.preferred.preferred)
-   
+
 
   return (
     <Container as="main">
@@ -55,10 +43,10 @@ const MainSearch = () => {
         <Form.Control type="text" onChange={(e) => setInput(e.target.value)} value={input}></Form.Control>
       </Form>
 
-      {workSearch.map((work) => (
+      {items.map((work) => (
 
 
-        <Annuncio annuncio={work} key={work._id} 
+        <Annuncio annuncio={work} key={work._id}
         />
 
 
